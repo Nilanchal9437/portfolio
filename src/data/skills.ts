@@ -1,0 +1,30 @@
+import type { Skill } from "@/types";
+
+// Example experience values - replace them with your verified experience.
+export const skills: Skill[] = [
+  { name: "React.js", category: "Frontend", description: "Component-driven interfaces and application state.", level: 90, years: 3, color: "#61dafb", icon: "react" },
+  { name: "Next.js", category: "Frontend", description: "Production-grade full-stack React applications.", level: 92, years: 2, color: "#e8edf7", icon: "next" },
+  { name: "JavaScript", category: "Frontend", description: "Modern, maintainable web application logic.", level: 93, years: 4, color: "#f7df1e", icon: "javascript" },
+  { name: "TypeScript", category: "Frontend", description: "Type-safe scalable application architecture.", level: 88, years: 3, color: "#3178c6", icon: "typescript" },
+  { name: "HTML5", category: "Frontend", description: "Semantic and accessible document structure.", level: 95, years: 4, color: "#e34f26", icon: "html" },
+  { name: "CSS3", category: "Frontend", description: "Responsive, fluid and expressive interfaces.", level: 92, years: 4, color: "#2965f1", icon: "css" },
+  { name: "Tailwind CSS", category: "Frontend", description: "Rapid, consistent utility-first UI systems.", level: 90, years: 3, color: "#38bdf8", icon: "tailwind" },
+  { name: "Bootstrap", category: "Frontend", description: "Responsive interface scaffolding.", level: 82, years: 2, color: "#7952b3", icon: "bootstrap" },
+  { name: "Node.js", category: "Backend", description: "Scalable server-side JavaScript systems.", level: 88, years: 3, color: "#68a063", icon: "node" },
+  { name: "Express.js", category: "Backend", description: "Flexible REST API and middleware architecture.", level: 87, years: 3, color: "#a6a8b1", icon: "express" },
+  { name: "NestJS", category: "Backend", description: "Structured enterprise server applications.", level: 78, years: 2, color: "#e0234e", icon: "nestjs" },
+  { name: "REST APIs", category: "Backend", description: "Reliable API design and integration.", level: 90, years: 3, color: "#7c83fd", icon: "api" },
+  { name: "MongoDB", category: "Database", description: "Flexible document data modeling.", level: 86, years: 3, color: "#47a248", icon: "mongodb" },
+  { name: "MySQL", category: "Database", description: "Relational data and query optimization.", level: 82, years: 2, color: "#4479a1", icon: "mysql" },
+  { name: "Three.js", category: "Other", description: "Immersive real-time 3D experiences.", level: 84, years: 2, color: "#9c9cff", icon: "three" },
+  { name: "Git", category: "Other", description: "Reliable version control workflows.", level: 92, years: 4, color: "#f05032", icon: "git" },
+  { name: "GitHub", category: "Other", description: "Collaborative source delivery.", level: 90, years: 4, color: "#b8c1cc", icon: "github" },
+  { name: "Docker", category: "Other", description: "Portable application environments.", level: 76, years: 2, color: "#2496ed", icon: "docker" },
+  { name: "AWS", category: "Other", description: "Cloud infrastructure and deployment.", level: 72, years: 1, color: "#ff9900", icon: "aws" },
+  { name: "Vercel", category: "Other", description: "Edge-native web deployment.", level: 88, years: 3, color: "#f5f7fb", icon: "vercel" },
+  { name: "AI Integration", category: "AI", description: "Product features powered by AI systems.", level: 84, years: 2, color: "#b66cff", icon: "ai" },
+  { name: "AI Chatbots", category: "AI", description: "Context-aware conversational experiences.", level: 80, years: 2, color: "#43e7ff", icon: "chat" },
+  { name: "LLM APIs", category: "AI", description: "Secure and practical language model integration.", level: 83, years: 2, color: "#6d5dfc", icon: "llm" },
+  { name: "AI Agent Development", category: "AI", description: "Tool-using, goal-oriented intelligent workflows.", level: 78, years: 1, color: "#ea88ff", icon: "agent" },
+  { name: "Automation Workflows", category: "AI", description: "Reliable business process automation.", level: 82, years: 2, color: "#00d4aa", icon: "automation" },
+];
