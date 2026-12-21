@@ -79,7 +79,7 @@ function EduBuilding({ index, stage }: { index: number; stage: MotionValue<numbe
   const z = useTransform(stage, (value) => {
     const offset = value - index;
     if (offset < -0.25) return (offset + 0.25) * EDU_GAP * 1.3;
-    if (offset > 0.2) return (offset - 0.2) * EDU_GAP * 1.3 + 12;
+    if (offset > 0.2) return (offset - 0.2) * EDU_GAP * 0.6 + 12;
     return offset * 60;
   });
   const rotateY = useTransform(stage, (value) => -32 + (value - index) * 26);
@@ -89,12 +89,12 @@ function EduBuilding({ index, stage }: { index: number; stage: MotionValue<numbe
     if (offset > 0.2) return Math.max(0, 1 - (offset - 0.2) * 1.8);
     return 1;
   });
-  const lit = useTransform(stage, (value) => 0.12 + 0.88 * Math.max(0, 1 - Math.max(0, Math.abs(value - index) - 0.2) / 0.5));
+  const visibility = useTransform(visible, (value) => (value > 0.01 ? "visible" : "hidden"));
 
   return (
     <motion.div
       className="edu-building"
-      style={{ z, rotateY, "--accent": edu.accent, "--vis": visible, "--lit": lit } as React.ComponentProps<typeof motion.div>["style"]}
+      style={{ z, rotateY, visibility, "--accent": edu.accent, "--vis": visible } as React.ComponentProps<typeof motion.div>["style"]}
       aria-hidden
     >
       <div className="edu-model">
@@ -159,7 +159,7 @@ function EducationJourney() {
   const stage = useTransform(scrollYProgress, [EDU_INTRO, EDU_END], [0, total - 1], { clamp: true });
   const viewOpacity = useTransform(scrollYProgress, [0, EDU_INTRO * 0.7], [0, 1]);
   const sceneTilt = useTransform(scrollYProgress, [0, EDU_INTRO, 1], [-30, -9, -12]);
-  const groundScroll = useTransform(stage, (value) => `0px ${value * EDU_GAP}px`);
+  const groundShift = useTransform(stage, (value) => (value * EDU_GAP) % 90);
   const barScale = useTransform(scrollYProgress, [EDU_INTRO, EDU_END], [0, 1]);
 
   return (
@@ -172,7 +172,7 @@ function EducationJourney() {
               {education.map((item, index) => <EduStep key={item.institution} index={index} stage={stage} />)}
             </ul>
             <motion.div className="edu-scene" style={{ rotateX: sceneTilt }}>
-              <motion.i className="edu-ground" style={{ backgroundPosition: groundScroll }} aria-hidden />
+              <i className="edu-ground" aria-hidden><motion.b style={{ y: groundShift }} /></i>
               {education.map((item, index) => <EduBuilding key={item.institution} index={index} stage={stage} />)}
             </motion.div>
           </motion.div>

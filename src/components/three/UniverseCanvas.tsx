@@ -229,7 +229,10 @@ export default function UniverseCanvas() {
     observer.observe(element);
     return () => observer.disconnect();
   }, [webgl]);
+  const [releaseWhenHidden] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 900px)").matches);
   if (!webgl) return <div className="universe-fallback" />;
+  // On phones the WebGL context is released while the hero is off-screen to keep memory low.
+  if (releaseWhenHidden && !visible) return <div ref={wrapper} style={{ width: "100%", height: "100%" }} />;
   return (
     <div ref={wrapper} style={{ width: "100%", height: "100%" }}>
     <Canvas frameloop={visible ? "always" : "never"} dpr={[1, 1.5]} camera={{ position: [0, 0, 7], fov: 45 }} gl={{ antialias: true, alpha: true }} style={{ touchAction: "pan-y" }}>
