@@ -3,7 +3,7 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, Stars, useTexture } from "@react-three/drei";
 import { Bloom, EffectComposer } from "@react-three/postprocessing";
-import { Suspense, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 
 function Core() {
@@ -220,9 +220,19 @@ export default function UniverseCanvas() {
     const canvas = document.createElement("canvas");
     return Boolean(canvas.getContext("webgl2") || canvas.getContext("webgl"));
   });
+  const wrapper = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(true);
+  useEffect(() => {
+    const element = wrapper.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { rootMargin: "100px" });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [webgl]);
   if (!webgl) return <div className="universe-fallback" />;
   return (
-    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 7], fov: 45 }} gl={{ antialias: true, alpha: true }} style={{ touchAction: "pan-y" }}>
+    <div ref={wrapper} style={{ width: "100%", height: "100%" }}>
+    <Canvas frameloop={visible ? "always" : "never"} dpr={[1, 1.5]} camera={{ position: [0, 0, 7], fov: 45 }} gl={{ antialias: true, alpha: true }} style={{ touchAction: "pan-y" }}>
       <fog attach="fog" args={["#050816", 8, 16]} />
       <ambientLight intensity={0.35} />
       <pointLight position={[4, 3, 4]} intensity={28} color="#5a9cff" />
@@ -240,5 +250,6 @@ export default function UniverseCanvas() {
         <Bloom intensity={0.75} luminanceThreshold={0.25} luminanceSmoothing={0.8} mipmapBlur />
       </EffectComposer>
     </Canvas>
+    </div>
   );
 }
