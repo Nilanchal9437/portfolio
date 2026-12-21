@@ -1,25 +1,24 @@
 import type { Profile } from "@/types";
 
-// Example profile values - replace with your verified personal and contact details.
 export const profile: Profile = {
   name: "Nilanchal Patra",
-  role: "Full-Stack Software Engineer",
+  role: "Full Stack Developer",
   tagline: "ENGINEERING IDEAS INTO DIGITAL REALITY.",
   description:
-    "I am a passionate Full-Stack Software Engineer specializing in modern web technologies. I build scalable applications, high-performance interfaces, robust backend systems, and AI-powered digital solutions.",
-  experience: "Available",
-  location: "Your City, Country",
-  email: "you@example.com",
+    "Full Stack Developer with 4+ years of experience specializing in the MERN stack and Next.js. I build scalable, cloud-ready applications with TypeScript, REST APIs and test-driven development, and work with GCP, AWS and Pulumi to automate infrastructure and deployment.",
+  experience: "4+ Years",
+  location: "Odisha, India",
+  email: "nilanchal.patra3777@gmail.com",
   resumeUrl: "/Nilanchal-Patra-Resume.pdf",
-  image: "/images/example-profile.jpg",
+  image: "/images/profile.PNG",
   social: {
-    linkedin: "https://www.linkedin.com/",
+    linkedin: "https://www.linkedin.com/in/nilanchal-patra-731548200",
     github: "https://github.com/",
   },
   stats: [
-    { value: 3, suffix: "+", label: "Years of Experience" },
-    { value: 12, suffix: "+", label: "Projects Completed" },
-    { value: 20, suffix: "+", label: "Technologies Mastered" },
-    { value: 8, suffix: "+", label: "Applications Developed" },
+    { value: 4, suffix: "+", label: "Years of Experience" },
+    { value: 6, suffix: "+", label: "Projects Delivered" },
+    { value: 25, suffix: "+", label: "Technologies Used" },
+    { value: 3, suffix: "", label: "Companies" },
   ],
 };

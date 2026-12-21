@@ -2,13 +2,13 @@
 
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { useRef, useState } from "react";
-import { Boxes, Brain, Boxes as BoxesIcon, Code2, Database, Monitor, Network, ShoppingCart, Smartphone, Mail, Send } from "lucide-react";
+import { Boxes, Brain, Cloud, Code2, Database, FlaskConical, Gauge, LayoutDashboard, Monitor, Smartphone, Mail, Send } from "lucide-react";
 import { profile } from "@/data/profile";
 import { services } from "@/data/services";
 import { skills } from "@/data/skills";
 
 const reveal = { initial: { opacity: 0, y: 28 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.2 }, transition: { duration: 0.7 } };
-const icons = [Code2, Monitor, Database, ShoppingCart, Network, BoxesIcon, Smartphone, Brain, Boxes];
+const icons = [Code2, Monitor, Database, Gauge, LayoutDashboard, Cloud, FlaskConical, Brain, Smartphone];
 
 const SERVICE_INTRO = 0.08;
 const SERVICE_END = 0.96;

@@ -19,9 +19,9 @@ export function Hero({ children }: { children: React.ReactNode }) {
       <div className="hero-grid" />
       <motion.div className="hero-content" initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1, delay: 0.15 }}>
         <div className="availability"><span /> AVAILABLE FOR OPPORTUNITIES</div>
-        <p className="eyebrow">FULL-STACK SOFTWARE ENGINEER</p>
+        <p className="eyebrow">FULL STACK DEVELOPER · NEXT.JS · MERN</p>
         <h1>BUILDING THE<br /><em>DIGITAL FUTURE.</em></h1>
-        <p className="hero-description">I&apos;m Nilanchal Patra — Full-Stack Software Engineer, building scalable applications, intelligent systems, and immersive digital experiences.</p>
+        <p className="hero-description">I&apos;m {profile.name} — a Full Stack Developer with {profile.experience} of experience building scalable MERN and Next.js applications, cloud-ready systems, and AI-powered digital experiences.</p>
         <div className="hero-actions">
           <button className="primary-button" onClick={() => document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" })}>Explore My Universe <ArrowUpRight size={17} /></button>
           <button className="secondary-button" onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}>View My Projects</button>

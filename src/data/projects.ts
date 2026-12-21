@@ -1,29 +1,42 @@
 import type { Project } from "@/types";
 
-// Replace these example entries with your real projects and URLs.
 export const projects: Project[] = [
   {
-    title: "Example SaaS Dashboard",
-    description: "A modern analytics dashboard for monitoring users, revenue and operational activity.",
-    technologies: ["Next.js", "TypeScript", "MongoDB", "REST APIs"],
-    liveUrl: "https://example.com",
-    githubUrl: "https://github.com/your-profile/example-saas",
+    title: "Six Flags – Scalable Web Application",
+    description: "A MERN-based web platform for Six Flags and Cedar Fair, built to handle high traffic and heavy user interaction with Node.js microservices, CI/CD and GCP hosting.",
+    technologies: ["React.js", "Node.js", "Docker", "GCP", "CI/CD"],
     accent: "#62a7ff",
   },
   {
-    title: "Example E-commerce Platform",
-    description: "A responsive storefront with product discovery, cart, checkout and inventory workflows.",
-    technologies: ["React.js", "Node.js", "Express.js", "MySQL"],
-    liveUrl: "https://example.com",
-    githubUrl: "https://github.com/your-profile/example-store",
+    title: "Agorae",
+    description: "Complete management software for educational institutes. I built the inventory-management micro-frontend and the full admin panel with Next.js 14 and the App Router.",
+    technologies: ["Next.js", "Redux Toolkit", "REST APIs", "JavaScript"],
+    liveUrl: "https://agorae.app",
     accent: "#9a78ff",
   },
   {
-    title: "Example AI Assistant",
-    description: "An intelligent assistant concept for answering questions and automating routine tasks.",
-    technologies: ["Next.js", "LLM APIs", "AI Agents", "Automation"],
-    liveUrl: "https://example.com",
-    githubUrl: "https://github.com/your-profile/example-ai-assistant",
+    title: "Jobs in Education",
+    description: "A premier platform for the latest teaching jobs and vacancies in India, giving job seekers and educational institutions a tailored recruitment experience.",
+    technologies: ["Next.js", "React.js", "REST APIs", "JavaScript"],
+    liveUrl: "https://jobsineducation.net",
     accent: "#43e7ff",
+  },
+  {
+    title: "ImGrows",
+    description: "An ESG assessment and sustainability reporting tool. I built a Node.js micro-service that generates Excel reports and the authenticated React and Redux front-end.",
+    technologies: ["React.js", "Redux Toolkit", "Node.js", "Express.js"],
+    accent: "#4ade80",
+  },
+  {
+    title: "DrSignet",
+    description: "One app for all medical needs: book doctors, schedule diagnostic tests and order medicines from a single application.",
+    technologies: ["React.js", "Node.js", "Express.js", "MongoDB"],
+    accent: "#f472b6",
+  },
+  {
+    title: "Nextstacks",
+    description: "An e-learning and upskilling platform offering online training and mentorship to advance programming skills and prepare for a technology career.",
+    technologies: ["React.js", "Node.js", "Express.js", "MongoDB"],
+    accent: "#fbbf24",
   },
 ];

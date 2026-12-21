@@ -13,11 +13,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Nilanchal Patra | Full-Stack Software Engineer",
-  description: "Immersive digital universe of Full-Stack Software Engineer Nilanchal Patra.",
+  title: "Nilanchal Patra | Full Stack Developer",
+  description: "Portfolio of Nilanchal Patra — Full Stack Developer specializing in the MERN stack, Next.js and AI-powered applications.",
   openGraph: {
     title: "Nilanchal Patra — Engineering Ideas into Digital Reality",
-    description: "Full-Stack applications, intelligent systems and immersive digital experiences.",
+    description: "Scalable MERN and Next.js applications, cloud-ready systems and AI-powered digital experiences.",
     type: "website",
   },
 };

@@ -9,7 +9,7 @@ import Navigation from "@/components/layout/Navigation";
 import Loader from "@/components/ui/Loader";
 import {
   About,
-  AiLab,
+  // AiLab,
   ExperienceSection,
   Hero,
   ProjectsSection,
@@ -93,7 +93,7 @@ export default function Home() {
           <Skills />
           <ExperienceSection />
           <ProjectsSection />
-          <AiLab />
+          {/* <AiLab /> */}
           <ServicesSection />
           <ContactSection />
         </main>
