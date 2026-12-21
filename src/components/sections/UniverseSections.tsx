@@ -182,95 +182,119 @@ export function About() {
   );
 }
 
-function SkillShowcaseCard({ skill, index, total, progress }: { skill: Skill; index: number; total: number; progress: MotionValue<number> }) {
-  const step = 1 / (total - 1);
-  const center = index * step;
-  const first = index === 0;
-  const last = index === total - 1;
-  const clamp = (value: number) => Math.min(1, Math.max(0, value));
-  const inputs = [center - step * 0.85, center - step * 0.3, center + step * 0.3, center + step * 0.85].map(clamp);
-  const pick = <T,>(enter: T, rest: T, exit: T): T[] => [first ? rest : enter, rest, rest, last ? rest : exit];
-  const x = useTransform(progress, inputs, pick("70vw", "0vw", "-70vw"));
-  const z = useTransform(progress, inputs, pick(-500, 0, -500));
-  const rotateY = useTransform(progress, inputs, pick(-65, 0, 65));
-  const rotateX = useTransform(progress, inputs, pick(12, 0, -12));
-  const opacity = useTransform(progress, inputs, pick(0, 1, 0));
-  const scale = useTransform(progress, inputs, pick(0.7, 1, 0.7));
-  const fill = useTransform(progress, [clamp(center - step * 0.3), center], [first ? skill.level / 100 : 0, skill.level / 100]);
-  const icon = useTransform(progress, [clamp(center - step * 0.5), center], [first ? 90 : -140, 90]);
-  const visibility = useTransform(opacity, (value) => (value > 0.01 ? "visible" : "hidden"));
-  const color = { "--skill-color": skill.color } as React.CSSProperties;
+const TOWER_INTRO = 0.06;
+const TOWER_END = 0.94;
+const TOWER_SPIN = 2400;
+const towerFloors = ["Frontend", "Backend", "Database", "Other", "AI"]
+  .map((category) => ({ category, items: skills.filter((skill) => skill.category === category) }))
+  .filter((floor) => floor.items.length > 0);
+const towerClamp = (value: number) => Math.min(1, Math.max(0, value));
+const towerDirection = (floor: number) => (floor % 2 === 0 ? 1 : -1);
+const towerAngle = (value: number) => ((((value + 180) % 360) + 360) % 360) - 180;
+
+function towerState(progress: number) {
+  const floorFloat = towerClamp((progress - TOWER_INTRO) / (TOWER_END - TOWER_INTRO)) * (towerFloors.length - 1);
+  const floor = Math.round(floorFloat);
+  const rotation = towerDirection(floor) * progress * TOWER_SPIN;
+  const items = towerFloors[floor].items;
+  let front = 0;
+  let best = Infinity;
+  items.forEach((_, index) => {
+    const distance = Math.abs(towerAngle((index * 360) / items.length + rotation));
+    if (distance < best) {
+      best = distance;
+      front = index;
+    }
+  });
+  return { floor, front };
+}
+
+function TowerFloor({ floor, index, progress, floorFloat }: { floor: (typeof towerFloors)[number]; index: number; progress: MotionValue<number>; floorFloat: MotionValue<number> }) {
+  const rotateY = useTransform(progress, [0, 1], [0, towerDirection(index) * TOWER_SPIN]);
+  const opacity = useTransform(floorFloat, (value) => 1 - 0.78 * Math.min(1, Math.abs(value - index)));
+  const scale = useTransform(floorFloat, (value) => 1 - 0.12 * Math.min(1, Math.abs(value - index)));
+  const count = floor.items.length;
 
   return (
-    <motion.article
-      className="showcase-card"
-      style={{ ...color, x, z, rotateY, rotateX, opacity, scale, visibility }}
-      aria-label={`${skill.name} skill details`}
-    >
-      <div className="showcase-card-glow" />
-      <motion.div className="showcase-icon" style={{ z: icon }}>
-        <img src={`/icons/${skill.icon}.svg`} alt="" />
+    <div className="tw-floor" style={{ "--k": index } as React.CSSProperties}>
+      <motion.div className="tw-ring" style={{ rotateY, scale, "--spin": rotateY, "--dim": opacity } as React.ComponentProps<typeof motion.div>["style"]}>
+        <i className="tw-disc" aria-hidden />
+        {floor.items.map((skill: Skill, chipIndex: number) => (
+          <div className="tw-chip" key={skill.name} style={{ "--a": (chipIndex * 360) / count, "--skill-color": skill.color } as React.CSSProperties}>
+            <span><img src={`/icons/${skill.icon}.svg`} alt="" /></span>
+            <b>{skill.name}</b>
+          </div>
+        ))}
       </motion.div>
-      <div className="showcase-body">
-        <p className="showcase-meta">{String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")} — {skill.category.toUpperCase()}</p>
-        <h3>{skill.name}</h3>
-        <p className="showcase-description">{skill.description}</p>
-        <div className="showcase-stats">
-          <div>
-            <span>PROFICIENCY</span>
-            <div className="showcase-bar"><motion.i style={{ scaleX: fill }} /></div>
-            <strong>{skill.level}%</strong>
-          </div>
-          <div>
-            <span>HANDS-ON EXPERIENCE</span>
-            <strong>{skill.years === null ? "Not specified" : `${skill.years}+ ${skill.years === 1 ? "year" : "years"}`}</strong>
-          </div>
-          <div>
-            <span>DOMAIN</span>
-            <strong>{skill.category}</strong>
-          </div>
+    </div>
+  );
+}
+
+function TowerHud({ progress }: { progress: MotionValue<number> }) {
+  const [state, setState] = useState(() => towerState(0));
+  useMotionValueEvent(progress, "change", (value) => {
+    const next = towerState(value);
+    setState((current) => (current.floor === next.floor && current.front === next.front ? current : next));
+  });
+  const floor = towerFloors[state.floor];
+  const skill = floor.items[state.front] ?? floor.items[0];
+  const average = Math.round(floor.items.reduce((sum, item) => sum + item.level, 0) / floor.items.length);
+
+  return (
+    <div className="tw-hud" style={{ "--skill-color": skill.color } as React.CSSProperties}>
+      <p className="tw-floor-label">FLOOR {String(state.floor + 1).padStart(2, "0")} / {String(towerFloors.length).padStart(2, "0")}</p>
+      <h3>{floor.category}</h3>
+      <p className="tw-floor-meta">{floor.items.length} TECHNOLOGIES · {average}% AVG PROFICIENCY</p>
+      <ol className="tw-floor-list">
+        {towerFloors.map((item, index) => (
+          <li key={item.category} className={index === state.floor ? "active" : ""}><span>{String(index + 1).padStart(2, "0")}</span>{item.category}</li>
+        ))}
+      </ol>
+      <div className="tw-feature" key={skill.name}>
+        <div className="tw-feature-head">
+          <span><img src={`/icons/${skill.icon}.svg`} alt="" /></span>
+          <div><small>IN FOCUS</small><strong>{skill.name}</strong></div>
+        </div>
+        <p>{skill.description}</p>
+        <div className="tw-feature-stats">
+          <div><small>PROFICIENCY</small><div className="tw-bar"><i style={{ width: `${skill.level}%` }} /></div><b>{skill.level}%</b></div>
+          <div><small>EXPERIENCE</small><b>{skill.years === null ? "—" : `${skill.years}+ ${skill.years === 1 ? "yr" : "yrs"}`}</b></div>
         </div>
       </div>
-    </motion.article>
+    </div>
   );
 }
 
 function SkillShowcase() {
   const ref = useRef<HTMLDivElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const nameRef = useRef<HTMLSpanElement>(null);
-  const activeRef = useRef(-1);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const syncActive = (value: number) => {
-    const next = Math.min(skills.length - 1, Math.max(0, Math.round(value * (skills.length - 1))));
-    if (next === activeRef.current) return;
-    activeRef.current = next;
-    stageRef.current?.style.setProperty("--skill-color", skills[next].color);
-    if (nameRef.current) nameRef.current.textContent = skills[next].name;
-  };
-  useMotionValueEvent(scrollYProgress, "change", syncActive);
-  useEffect(() => syncActive(scrollYProgress.get()), [scrollYProgress]);
-  const tunnelRotate = useTransform(scrollYProgress, [0, 1], [0, 360]);
-  const tunnelTilt = useTransform(scrollYProgress, [0, 1], [62, 78]);
-  const railFill = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const floorFloat = useTransform(scrollYProgress, [TOWER_INTRO, TOWER_END], [0, towerFloors.length - 1], { clamp: true });
+  const intro = [0, TOWER_INTRO];
+  const sceneZ = useTransform(scrollYProgress, intro, [-1600, 0]);
+  const sceneOpacity = useTransform(scrollYProgress, [0, TOWER_INTRO * 0.7], [0, 1]);
+  const sceneTilt = useTransform(scrollYProgress, [0, TOWER_INTRO, 1], [-50, -14, -20]);
+  const towerY = useTransform(floorFloat, (value) => `calc(var(--gap) * ${value})`);
+  const axisGlow = useTransform(scrollYProgress, [0, 1], [0.35, 0.9]);
+  const barScale = useTransform(scrollYProgress, [TOWER_INTRO, TOWER_END], [0, 1]);
 
   return (
-    <div ref={ref} className="skill-showcase" style={{ height: `${skills.length * 80 + 100}vh` }}>
-      <div ref={stageRef} className="showcase-stage">
-        <div className="showcase-glow" aria-hidden />
-        <div className="showcase-heading"><p>SKILL SEQUENCE</p><span>SCROLL TO EXPLORE EACH TECHNOLOGY</span></div>
-        <motion.div className="showcase-tunnel" style={{ rotateX: tunnelTilt, rotateZ: tunnelRotate }} aria-hidden>
-          <i /><i /><i /><i />
-        </motion.div>
-        <div className="showcase-scene">
-          {skills.map((skill, index) => (
-            <SkillShowcaseCard key={skill.name} skill={skill} index={index} total={skills.length} progress={scrollYProgress} />
-          ))}
+    <div ref={ref} className="tw-scroll" style={{ height: `${towerFloors.length * 120 + 160}vh` }}>
+      <div className="tw-stage">
+        <div className="tw-light" aria-hidden />
+        <div className="tw-layout">
+          <TowerHud progress={scrollYProgress} />
+          <motion.div className="tw-view" style={{ opacity: sceneOpacity }}>
+            <motion.div className="tw-scene" style={{ z: sceneZ, rotateX: sceneTilt }}>
+              <motion.div className="tw-tower" style={{ y: towerY }}>
+                <motion.i className="tw-axis" style={{ opacity: axisGlow }} aria-hidden />
+                {towerFloors.map((floor, index) => (
+                  <TowerFloor key={floor.category} floor={floor} index={index} progress={scrollYProgress} floorFloat={floorFloat} />
+                ))}
+              </motion.div>
+            </motion.div>
+          </motion.div>
         </div>
-        <div className="showcase-rail" aria-hidden>
-          <div className="showcase-rail-track"><motion.i style={{ scaleX: railFill }} /></div>
-          <span ref={nameRef}>{skills[0].name}</span>
-        </div>
+        <div className="tw-progress" aria-hidden><span>SCROLL TO CLIMB THE TECH TOWER</span><div><motion.i style={{ scaleX: barScale }} /></div></div>
       </div>
     </div>
   );
