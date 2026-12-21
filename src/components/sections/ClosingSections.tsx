@@ -142,7 +142,7 @@ export function ContactSection() {
     <section id="contact" className="contact section-shell">
       <div className="contact-grid">
         <motion.div {...reveal} className="contact-copy">
-          <p>07 / ESTABLISH CONNECTION</p><h2>LET&apos;S BUILD<br /><em>SOMETHING EXTRAORDINARY.</em></h2>
+          <p>08 / ESTABLISH CONNECTION</p><h2>LET&apos;S BUILD<br /><em>SOMETHING EXTRAORDINARY.</em></h2>
           <span>Have an idea, project, or opportunity? Let&apos;s turn it into reality.</span>
           <div className="social-links">
             <a href={profile.social.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">in</a>

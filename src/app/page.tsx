@@ -19,6 +19,7 @@ import {
   ContactSection,
   ServicesSection,
 } from "@/components/sections/ClosingSections";
+import { EducationSection } from "@/components/sections/EducationSection";
 
 const UniverseCanvas = dynamic(
   () => import("@/components/three/UniverseCanvas"),
@@ -95,6 +96,7 @@ export default function Home() {
           <ProjectsSection />
           {/* <AiLab /> */}
           <ServicesSection />
+          <EducationSection />
           <ContactSection />
         </main>
       )}

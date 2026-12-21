@@ -43,6 +43,19 @@ export interface Project {
   accent: string;
 }
 
+export interface Education {
+  stage: string;
+  institution: string;
+  short: string;
+  qualification: string;
+  field: string;
+  board: string;
+  duration: string;
+  location: string;
+  summary: string;
+  accent: string;
+}
+
 export interface Service {
   title: string;
   description: string;

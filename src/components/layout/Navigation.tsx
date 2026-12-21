@@ -5,7 +5,7 @@ import { Download, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { profile } from "@/data/profile";
 
-const items = ["Home", "About", "Skills", "Experience", "Projects", "AI Lab", "Services", "Contact"];
+const items = ["Home", "About", "Skills", "Experience", "Projects", "AI Lab", "Services", "Education", "Contact"];
 
 export default function Navigation() {
   const [active, setActive] = useState("Home");
